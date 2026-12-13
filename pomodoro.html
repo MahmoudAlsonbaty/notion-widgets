@@ -10,9 +10,9 @@ body{display:flex;font-family:"Pixelify Sans",ui-monospace,monospace}
 button{font-family:inherit;font-weight:600;border:0;cursor:pointer;color:var(--ink);background:var(--btn);border-radius:3px;padding:5px 12px;font-size:13px;transition:transform .1s,background .2s}
 button:active{transform:scale(.95)}
 .tabs{display:flex;gap:4px;background:var(--btn);padding:3px;border-radius:4px}.tabs button{background:transparent}.tabs .on{background:var(--bg);box-shadow:2px 2px 0 var(--line)}
-.ring{position:relative;width:130px;height:130px}
+.ring{position:relative;width:164px;height:164px}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:10;stroke-linecap:butt}.ring .cut{stroke:var(--bg);stroke-width:12;stroke-dasharray:2 6.8}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:butt}.ring .cut{stroke:var(--bg);stroke-width:12;stroke-dasharray:2 7.05}
 .ring .bgc{stroke:var(--ring)}.ring .fg{stroke:var(--acc);transition:stroke-dashoffset .3s linear,stroke .3s}
 .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .time{font-family:Silkscreen,"Pixelify Sans",ui-monospace,monospace;font-size:26px;font-weight:700;line-height:1}
@@ -23,14 +23,14 @@ canvas{width:24px;height:24px;image-rendering:pixelated;margin-bottom:4px}
 </style></head>
 <body><div class="card">
 <div class="tabs"><button data-m="25" data-k="focus">focus</button><button data-m="5" data-k="short">short</button><button data-m="15" data-k="long">long</button></div>
-<div class="ring"><svg viewBox="0 0 130 130"><circle class="bgc" cx="65" cy="65" r="56"/><circle class="fg" id="fg" cx="65" cy="65" r="56"/><circle class="cut" cx="65" cy="65" r="56"/></svg>
+<div class="ring"><svg viewBox="0 0 164 164"><circle class="bgc" cx="82" cy="82" r="72"/><circle class="fg" id="fg" cx="82" cy="82" r="72"/><circle class="cut" cx="82" cy="82" r="72"/></svg>
 <div class="mid"><canvas id="tom" width="12" height="12"></canvas><div class="time" id="tm">25:00</div></div></div>
 <div class="row"><button class="main" id="go">start</button><button id="rs" title="reset">↺</button></div>
 <div class="dots" id="dots"></div></div>
 <script>
 const T=["....GG......","...GGGG.....","..RRGGRR....",".RRRRRRRRR..","RRWRRRRRRRR.","RWRRRRRRRRR.","RRRRRRRRRRR.","RRRRRRRRRRR.",".RRRRRRRRR..","..RRRRRRR...","...RRRRR...."];
 const c=tom.getContext('2d');T.forEach((r,y)=>[...r].forEach((ch,x)=>{const C={R:'#d9503b',G:'#5f8d55',W:'#ff9e8a'}[ch];if(C){c.fillStyle=C;c.fillRect(x+.5,y+.5,1,1)}}));
-const CIRC=2*Math.PI*56;fg.style.strokeDasharray=CIRC;
+const CIRC=2*Math.PI*72;fg.style.strokeDasharray=CIRC;
 const COL={focus:'var(--acc)',short:'#6f9e63',long:'#5f8fb8'};
 let mode='focus',mins=25,left=1500,run=false,end=0,iv=null,done=0;const tabs=[...document.querySelectorAll('.tabs button')];
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
