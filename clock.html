@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ea;--ink:#3b3a36;--soft:#8a8578;--acc:#4f6f52;--today:#d9895b;--line:#ebe3d4}
+@media(prefers-color-scheme:dark){:root{--bg:#25231f;--ink:#efe9dc;--soft:#a39d8f;--acc:#8fbf8c;--today:#e9a37a;--line:#36332d}}
+html,body{margin:0;height:100%;background:transparent}
+body{display:flex;font-family:"Pixelify Sans",ui-monospace,monospace}
+.card{flex:1;margin:3px 7px 7px 3px;border-radius:6px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;border:2px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.greet{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px}
+canvas{width:22px;height:22px;image-rendering:pixelated}
+.time{font-family:Silkscreen,"Pixelify Sans",ui-monospace,monospace;font-size:44px;font-weight:700;line-height:1;letter-spacing:1px}
+.c{animation:b 2s ease-in-out infinite}@keyframes b{50%{opacity:.25}}
+.date{font-size:15px;font-weight:600}
+.day{font-size:13px;font-weight:600;padding:2px 10px;border-radius:3px;background:var(--acc);color:var(--bg);margin-top:2px}
+.cal{margin-top:10px;width:100%;max-width:240px;border-top:2px dashed var(--line);padding-top:8px}
+.cal h4{margin:0 0 6px;font-family:Silkscreen,"Pixelify Sans",ui-monospace,monospace;font-size:11px;color:var(--soft);font-weight:400;text-align:center;letter-spacing:1px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+.grid .h{color:var(--soft);font-weight:700}
+.grid .o{opacity:.3}
+.grid .t{background:var(--today);color:#fff;border-radius:2px;font-weight:700;box-shadow:2px 2px 0 var(--line)}
+.grid div{padding:2px 0}
+</style></head>
+<body><div class="card">
+<div class="greet"><canvas id="ic" width="12" height="12"></canvas><span id="g"></span></div>
+<div class="time"><span id="h"></span><span class="c">:</span><span id="m"></span></div>
+<div class="date" id="d"></div><div class="day" id="dy"></div>
+<div class="cal"><h4 id="mo"></h4><div class="grid" id="grid"></div></div></div>
+<script>
+const START=new Date(2026,8,15),END=new Date(2027,5,15);
+const SUN=["....Y..Y....",".Y........Y.","....OOOO....","...OYYYYO...","Y.OYYYYYYO.Y","..OYYYYYYO..","..OYYYYYYO..","Y.OYYYYYYO.Y","...OYYYYO...","....OOOO....",".Y........Y.","....Y..Y...."];
+const MOON=["..........*.","....MMM.....","...MMM......","..MMM.....*.","..MMM.......",".MMMM.......",".MMMM.......","..MMMM......","..MMMMM...M.","...MMMMMMM..","....MMMMM...","*..........."];
+const ctx=ic.getContext('2d');
+function icon(map){ctx.clearRect(0,0,12,12);const C={Y:'#f2c14e',O:'#e08a3c',M:'#f1e7b0','*':'#b9b0e8'};map.forEach((r,y)=>[...r].forEach((ch,x)=>{if(C[ch]){ctx.fillStyle=C[ch];ctx.fillRect(x,y,1,1)}}))}
+let lastDay=-1;
+function cal(n){const y=n.getFullYear(),m=n.getMonth();mo.textContent=n.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ const first=(new Date(y,m,1).getDay()+1)%7,days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();
+ let s=['Sa','Su','Mo','Tu','We','Th','Fr'].map(d=>`<div class="h">${d}</div>`).join('');
+ for(let i=0;i<first;i++)s+=`<div class="o">${prev-first+1+i}</div>`;
+ for(let d=1;d<=days;d++)s+=`<div class="${d===n.getDate()?'t':''}">${d}</div>`;
+ const rem=(7-(first+days)%7)%7;for(let i=1;i<=rem;i++)s+=`<div class="o">${i}</div>`;grid.innerHTML=s}
+function tick(){const n=new Date(),hr=n.getHours();
+ g.textContent=(hr<5?'still up':hr<12?'good morning':hr<17?'good afternoon':hr<21?'good evening':'good night')+', Mahmoud';
+ h.textContent=String(hr).padStart(2,'0');m.textContent=String(n.getMinutes()).padStart(2,'0');
+ d.textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ const dn=Math.floor((n-START)/864e5)+1,tot=Math.round((END-START)/864e5);
+ dy.textContent=dn<1?'ITI starts soon':dn>tot?'ITI complete ✦':'ITI day '+dn+' of '+tot;
+ icon(hr>=6&&hr<18?SUN:MOON);if(n.getDate()!==lastDay){lastDay=n.getDate();cal(n)}}
+tick();setInterval(tick,1000);
+</script></body></html>
